@@ -53,9 +53,9 @@ ro.ril.ecclist=112,911,#911,*911
 ro.ril.hsxpa=1
 ro.ril.gprsclass=10
 ro.telephony.default_network=0
-ro.telephony.ril_class=J3x3gRIL
-rild.libpath=/system/lib/libreference-ril_sp.so
-rild.libpath2=/system/lib/libreference-ril_sp.so
+# Android 10 HIDL IRadio@1.1 uses standard RILJ (no legacy J3x3gRIL)
+rild.libpath=/vendor/lib/libreference-ril_sp.so
+rild.libpath2=/vendor/lib/libreference-ril_sp.so
 persist.sys.support.vt=false
 ro.com.android.mobiledata=false
 
@@ -90,7 +90,7 @@ ro.storage.flash_type=2
 persist.storage.type=2
 sys.tempsd.enable=0
 sys.internal.emulated=1
-persist.sys.usb.config=mtp
+persist.sys.usb.config=adb
 persist.ttydev=ttyVUART0
 persist.sys.modem.diag=,gser
 sys.usb.gser.count=8
@@ -104,25 +104,87 @@ ro.setupwizard.mode=OPTIONAL
 ro.com.google.gmsversion=7.1_r4
 
 # Performance and memory tuning
-# 720p (320 dpi, Mali-400 MP2) HWUI caches
-ro.hwui.texture_cache_size=48
-ro.hwui.layer_cache_size=32
-ro.hwui.r_buffer_cache_size=4
-ro.hwui.path_cache_size=16
+# 720p (320 dpi, Mali-400 MP2) HWUI caches (FAZ 5.33 golden-middle RAM + fluidity balance)
+ro.hwui.texture_cache_size=16
+ro.hwui.layer_cache_size=8
+ro.hwui.r_buffer_cache_size=2
+ro.hwui.path_cache_size=2
 ro.hwui.gradient_cache_size=1
-ro.hwui.drop_shadow_cache_size=4
+ro.hwui.drop_shadow_cache_size=2
 ro.hwui.texture_cache_flushrate=0.4
 ro.hwui.text_small_cache_width=1024
-ro.hwui.text_small_cache_height=1024
-ro.hwui.text_large_cache_width=2048
-ro.hwui.text_large_cache_height=1024
+ro.hwui.text_small_cache_height=512
+ro.hwui.text_large_cache_width=1024
+ro.hwui.text_large_cache_height=512
 # ART / Multitasking / UI smoothness
-dalvik.vm.dex2oat-threads=4
-dalvik.vm.boot-dex2oat-threads=4
-pm.dexopt.install=speed-profile
-ro.sys.fw.bg_apps_limit=24
+dalvik.vm.dex2oat-threads=2
+dalvik.vm.background-dex2oat-threads=1
+dalvik.vm.boot-dex2oat-threads=3
+persist.device_config.runtime_native.usap_pool_enabled=false
+persist.device_config.runtime_native.usap_pool_size_max=0
+persist.device_config.runtime_native.usap_pool_size_min=0
+pm.dexopt.install=quicken
+ro.sys.fw.bg_apps_limit=4
+persist.device_config.activity_manager.max_cached_processes=4
 persist.sys.scrollingcache=3
 
 # Maintainer / Locale / Build tag
 ro.lineage.maintainer=ReQo
 persist.sys.timezone=Europe/Istanbul
+
+ro.hardware.egl=mali
+ro.adb.secure=0
+ro.adb.nonblocking_ffs=0
+sys.usb.configfs=0
+sys.usb.ffs.aio_compat=1
+ro.sys.sdcardfs=true
+debug.hwui.renderer=skiagl
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+ro.surface_flinger.has_wide_color_display=false
+dalvik.vm.heapstartsize=4m
+dalvik.vm.heapgrowthlimit=96m
+dalvik.vm.heapsize=192m
+dalvik.vm.heaptargetutilization=0.78
+dalvik.vm.heapminfree=1m
+dalvik.vm.heapmaxfree=3m
+ro.lmk.use_minfree_levels=false
+ro.lmk.low=1001
+ro.lmk.medium=800
+ro.lmk.critical=0
+ro.lmk.critical_upgrade=true
+ro.lmk.upgrade_pressure=40
+ro.lmk.downgrade_pressure=60
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.swap_free_low_percentage=10
+dalvik.vm.usejitprofiles=true
+pm.dexopt.first-boot=quicken
+pm.dexopt.boot=verify
+pm.dexopt.bg-dexopt=speed-profile
+pm.dexopt.ab-ota=speed-profile
+debug.sf.latch_unsignaled=1
+debug.sf.disable_backpressure=0
+# J3X3G_FAZ5_13_SF_PHASE: Early/EarlyGl 15.17ms budget for 3+ layer GLES + fb_post
+debug.sf.early_phase_offset_ns=2000000
+debug.sf.early_app_phase_offset_ns=1000000
+debug.sf.early_gl_phase_offset_ns=1500000
+debug.sf.early_gl_app_phase_offset_ns=1000000
+persist.sys.ui.hw=1
+ro.logd.size=131072
+ro.logd.size.stats=64K
+# J3X3G_FAZ5_27: keep 32-bit WebView in-process to avoid permanent 9.2MB webview_zygote + 30MB renderer overhead
+persist.sys.webview_multiprocess=false
+# Disable continuous software AudioIn HOTWORD wake lock (no DSP on SC8830)
+ro.opa.eligible_device=false
+
+# Unified device name (Settings + Google/SetupWizard)
+ro.product.marketname=Galaxy J3 (2016)
+
+# J3X3G_FAZ5_15: silence periodic D WCND is_cp2_alive_ok logcat spam (keep W/E)
+log.tag.WCND=W
+
+# J3X3G_FAZ5_39: silence periodic D phoneserver MUX readline/waiting logcat spam (keep W/E)
+log.tag.phoneserver=W
+
+# J3X3G_FAZ5_15B: disable background VoiceInteractionService (no DSP hotword; keeps mic search)
+persist.sys.disable_voice_interaction=true

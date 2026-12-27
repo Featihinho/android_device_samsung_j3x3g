@@ -16,7 +16,7 @@ J3X3G_DHTB_HEADER := device/samsung/j3x3g/prebuilt/dhtb_header.bin
 J3X3G_STAGED_ROOT := $(PRODUCT_OUT)/root_j3x3g
 J3X3G_STAGED_RAMDISK := $(PRODUCT_OUT)/ramdisk_j3x3g.img
 J3X3G_SEPOLICY_V28_BUILDER := device/samsung/j3x3g/build_sepolicy_v28.py
-J3X3G_SEPOLICY_CONF := $(call intermediates-dir-for,ETC,sepolicy)/policy.conf
+J3X3G_SEPOLICY_CONF := $(call intermediates-dir-for,ETC,sepolicy_neverallows)/policy.conf
 J3X3G_SEPOLICY_V28_CONF := $(PRODUCT_OUT)/sepolicy_v28.conf
 J3X3G_SEPOLICY_V28 := $(PRODUCT_OUT)/sepolicy_v28
 J3X3G_CHECKPOLICY := $(HOST_OUT_EXECUTABLES)/checkpolicy
@@ -42,26 +42,27 @@ $(J3X3G_SEPOLICY_V28): $(TARGET_ROOT_OUT)/sepolicy $(J3X3G_CHECKPOLICY) $(J3X3G_
 	$(hide) python3 $(J3X3G_SEPOLICY_V28_BUILDER) $(J3X3G_CHECKPOLICY) $(J3X3G_SEPOLICY_CONF) $(J3X3G_SEPOLICY_V28_CONF) $@
 
 $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(MKBOOTFS) $(MINIGZIP) $(INSTALLED_KERNEL_TARGET) $(INSTALLED_RAMDISK_TARGET) $(INSTALLED_DTIMAGE_TARGET) $(J3X3G_DHTB_SIGNER) $(J3X3G_DHTB_HEADER) $(J3X3G_SEPOLICY_V28) $(BOOTIMAGE_EXTRA_DEPS)
-	@echo -e ${CL_GRN}"----- Staging j3x3g ramdisk (GPL 3.10.65 modules + native v28 enforcing sepolicy) ------"${CL_RST}
+	@echo -e ${CL_GRN}"----- Staging j3x3g two-stage ramdisk (static init_first_stage + fstab.sc8830) ------"${CL_RST}
 	$(hide) rm -rf $(J3X3G_STAGED_ROOT) $(J3X3G_STAGED_RAMDISK) $@.raw
-	$(hide) cp -a $(TARGET_ROOT_OUT) $(J3X3G_STAGED_ROOT)
-	$(hide) mkdir -p $(J3X3G_STAGED_ROOT)/lib/modules
-	$(hide) rm -f $(J3X3G_STAGED_ROOT)/lib/modules/mali.ko
-	$(hide) set -e; for ko in $(J3X3G_STAGED_ROOT)/lib/modules/*.ko; do $(KERNEL_TOOLCHAIN_PATH)strip --strip-unneeded "$$ko"; done
-	$(hide) cp -f $(J3X3G_SEPOLICY_V28) $(J3X3G_STAGED_ROOT)/sepolicy
-	$(hide) printf '28\n' > $(J3X3G_STAGED_ROOT)/selinux_version
-	$(hide) chmod 0644 $(J3X3G_STAGED_ROOT)/sepolicy $(J3X3G_STAGED_ROOT)/selinux_version $(J3X3G_STAGED_ROOT)/lib/modules/*.ko
+	$(hide) mkdir -p $(J3X3G_STAGED_ROOT)
+	$(hide) cp -a $(TARGET_RAMDISK_OUT)/. $(J3X3G_STAGED_ROOT)/
+	$(hide) mkdir -p $(J3X3G_STAGED_ROOT)/system
+	$(hide) cp -f device/samsung/j3x3g/rootdir/fstab.sc8830 $(J3X3G_STAGED_ROOT)/fstab.sc8830
+	$(hide) chmod 0755 $(J3X3G_STAGED_ROOT)/init $(J3X3G_STAGED_ROOT)/system
+	$(hide) chmod 0644 $(J3X3G_STAGED_ROOT)/fstab.sc8830
 	$(hide) $(MKBOOTFS) $(J3X3G_STAGED_ROOT) | $(MINIGZIP) > $(J3X3G_STAGED_RAMDISK)
 	@echo -e ${CL_GRN}"----- Building raw boot image & signing with Samsung DHTB ------"${CL_RST}
 	$(hide) $(MKBOOTIMG) --kernel $(INSTALLED_KERNEL_TARGET) --ramdisk $(J3X3G_STAGED_RAMDISK) $(J3X3G_MKBOOTIMG_ARGS) --output $@.raw
 	$(hide) python3 $(J3X3G_DHTB_SIGNER) $@.raw $(J3X3G_DHTB_HEADER) $@ $(BOARD_BOOTIMAGE_PARTITION_SIZE)
 	$(hide) rm -f $@.raw
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
-	@echo -e ${CL_CYN}"Made DHTB-signed GPL boot image: $@"${CL_RST}
+	@echo -e ${CL_CYN}"Made DHTB-signed two-stage boot image: $@"${CL_RST}
 
+ifneq ($(TARGET_NO_RECOVERY),true)
 $(INSTALLED_RECOVERYIMAGE_TARGET): $(J3X3G_PREBUILT_RECOVERY)
 	@echo -e ${CL_GRN}"----- Installing prebuilt DHTB TWRP recovery image ------"${CL_RST}
 	$(hide) cp -f $(J3X3G_PREBUILT_RECOVERY) $@
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)
 	$(hide) tar -C $(PRODUCT_OUT) -H ustar -c recovery.img > $(FLASH_IMAGE_TARGET)
 	@echo -e ${CL_CYN}"Made Odin flashable recovery tar: ${FLASH_IMAGE_TARGET}"${CL_RST}
+endif

@@ -15,10 +15,15 @@
 # limitations under the License.
 
 # Inherit from those products. Most specific first.
+# J3X3G_SCRIPTLESS_HW: disable unsupported Moto Face Unlock & NFC Beam before common.mk
+TARGET_DISABLE_ALTERNATIVE_FACE_UNLOCK := true
+TARGET_DISABLE_NFC_BEAM := true
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit some common CM stuff.
-$(call inherit-product, vendor/cm/config/common_full_phone.mk)
+# J3X3G_FAZ5_20_DEBLOAT: use common_mini_phone.mk (drops 45MB multi-lang LatinIME overlay; Turkish dict kept in device overlay)
+$(call inherit-product, vendor/lineage/config/common_mini_phone.mk)
 
 # Inherit device configuration
 $(call inherit-product, device/samsung/j3x3g/j3x3g.mk)
@@ -28,7 +33,7 @@ PRODUCT_DEVICE := j3x3g
 PRODUCT_RELEASE_NAME := j3x3g
 PRODUCT_NAME := lineage_j3x3g
 PRODUCT_BRAND := samsung
-PRODUCT_MODEL := SM-J320H
+PRODUCT_MODEL := Galaxy J3 (2016)
 PRODUCT_MANUFACTURER := samsung
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
