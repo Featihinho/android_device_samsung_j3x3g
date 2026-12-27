@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- J3X3G_FAZ2/FAZ3: Highest-priority DEVICE overlay to override vendor/lineage Doze defaults -->
+    <string name="config_dozeComponent" translatable="false"></string>
+    <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">false</bool>
+    <!-- J3X3G_FAZ3_SLEEP_FIX: Keep DozeParameters.getDisplayNeedsBlanking()=true so setDozeAfterScreenOff(true) stays active (no POLICY_DIM lag) -->
+    <bool name="config_displayBlanksAfterDoze">true</bool>
+    <!-- Eliminate power-key double-tap delay before sleep -->
+    <bool name="config_cameraDoubleTapPowerGestureEnabled">false</bool>
+    <integer name="config_doublePressOnPowerBehavior">0</integer>
+    <!-- 3G-Only (SM-J320H has no LTE/CDMA/VoLTE/VoWiFi hardware; Dual-SIM DSDS) -->
+    <integer name="config_num_physical_slots">2</integer>
+    <string translatable="false" name="config_radio_access_family">GPRS|EDGE|UMTS|HSDPA|HSUPA|HSPAP|GSM|WCDMA</string>
+    <bool name="config_device_volte_available">false</bool>
+    <bool name="config_device_vt_available">false</bool>
+    <bool name="config_device_wfc_ims_available">false</bool>
+    <!-- J3X3G_FAZ4_HW_CLEANUP: SM-J320H has no light sensor, no LED, no button backlight, no DT2W, no NFC, no alert slider, no smart charging -->
+    <bool name="config_automatic_brightness_available">false</bool>
+    <bool name="config_intrusiveNotificationLed">false</bool>
+    <bool name="config_supportDoubleTapWake">false</bool>
+    <bool name="config_smartChargingAvailable">false</bool>
+    <bool name="config_hasAlertSlider">false</bool>
+    <integer name="config_buttonBrightnessSettingDefault">0</integer>
+    <integer name="config_keyboardBrightnessSettingDefault">0</integer>
+    <!-- J3X3G_FAZ5_16_BRIGHTNESS: align min/default with j3x3g AMOLED DTS (MIN=5, MAX=255) -->
+    <integer name="config_screenBrightnessSettingMinimum">5</integer>
+    <integer name="config_screenBrightnessSettingDefault">72</integer>
+    <!-- J3X3G_FAZ5_P4_OPT: 1.4GB RAM + Mali-400 alpha/pinner optimizations -->
+    <bool name="config_sf_limitedAlpha">true</bool>
+    <bool name="config_pinnerCameraApp">false</bool>
+    <bool name="config_pinnerHomeApp">false</bool>
+    <!-- J3X3G_FAZ5_27_RAM_AND_ROLE: Right-size LMK OOM minfree (64MB max vs 184MB) for 1.4GB RAM -->
+    <integer name="config_lowMemoryKillerMinFreeKbytesAbsolute">65536</integer>
+    <!-- Velvet removed: clear default assistant & NotificationAssistant so RoleManagerService stops looping roles.xml and ext.services stays idle -->
+    <string name="config_defaultAssistant" translatable="false"></string>
+    <string name="config_defaultAssistantAccessComponent" translatable="false"></string>
+    <string name="config_defaultAssistantAccessPackage" translatable="false"></string>
+    <!-- J3X3G_FAZ5_33: Default Via Browser (Dialer & Messages use crisp AOSP defaults) -->
+    <string name="default_browser" translatable="false">mark.via.gp</string>
+    <string name="config_defaultBrowser" translatable="false">mark.via.gp</string>
+    <!-- Status bar icons matching SM-J320H hardware (no NFC, no CDMA ERI, no EVDO) -->
+    <string-array name="config_statusBarIcons">
+        <item><xliff:g id="id">@string/status_bar_alarm_clock</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_rotate</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_headset</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_data_saver</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_ime</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_sync_failing</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_sync_active</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_tty</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_speakerphone</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_data_connection</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_phone_signal</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_secure</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_managed_profile</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_cast</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_vpn</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_bluetooth</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_camera</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_microphone</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_location</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_mute</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_volume</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_zen</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_ethernet</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_wifi</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_hotspot</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_mobile</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_airplane</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_battery</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_sensors_off</xliff:g></item>
+        <item><xliff:g id="id">@string/status_bar_roaming</xliff:g></item>
+    </string-array>
+</resources>

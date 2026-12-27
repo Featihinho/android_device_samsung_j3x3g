@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SM-J320H (j3x3g) is 3G-only; hide VoLTE and VoWiFi status bar icons -->
+    <bool name="config_display_volte">false</bool>
+    <bool name="config_display_vowifi">false</bool>
+</resources>

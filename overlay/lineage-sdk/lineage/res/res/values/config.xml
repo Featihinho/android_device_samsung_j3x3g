@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- J3X3G_FAZ3_HOME_WAKE: Hardware keys = HOME(1) | BACK(2) | APP_SWITCH(16) | VOLUME(64) = 83 -->
+    <integer name="config_deviceHardwareKeys">83</integer>
+    <!-- Hardware wake keys = HOME(1) | VOLUME(64) = 65 -->
+    <integer name="config_deviceHardwareWakeKeys">65</integer>
+    <!-- J3X3G_FAZ4_HW_CLEANUP: No notification or battery LED hardware on SM-J320H -->
+    <integer name="config_deviceLightCapabilities">0</integer>
+</resources>

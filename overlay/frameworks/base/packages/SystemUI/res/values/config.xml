@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- J3X3G_FAZ4_HW_CLEANUP: SM-J320H hardware-matched Quick Settings & Doze -->
+    <bool name="doze_display_state_supported">false</bool>
+    <!-- J3X3G_FAZ5_18_MALI400_SYSUI_OPT: avoid expensive offscreen rounded-rect FBO clips & child shadows on Mali-400 MP2 -->
+    <bool name="config_notifications_round_rect_clipping">false</bool>
+    <bool name="config_enableShadowOnChildNotifications">false</bool>
+    <string name="quick_settings_tiles_default" translatable="false">
+        wifi,cell,bt,rotation,battery,airplane,flashlight,dnd,location,cast,livedisplay
+    </string>
+    <string name="quick_settings_tiles_stock" translatable="false">
+        wifi,cell,battery,dnd,flashlight,rotation,bt,airplane,location,hotspot,inversion,saver,dark,work,cast,night,adb_network,caffeine,heads_up,livedisplay,reading_mode,sync,dataswitch,usb_tether,volume_panel,vpn,profiles,smartpixels,screenshot,screenrecord,screenstabilization,cpuinfo,fpsinfo,hw_keys,music,soundsearch,sound,reboot,gaming,weather,locale
+    </string>
+</resources>

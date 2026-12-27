@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- J3X3G_FAZ5_15: hide redundant Model & hardware entry from Settings Search too -->
+<resources>
+    <bool name="config_show_device_model">false</bool>
+</resources>
