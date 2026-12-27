@@ -1,0 +1,13 @@
+cc_library_shared {
+    name: "libengbt",
+    srcs: ["wcn_stubs.c"],
+    vendor: true,
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+cc_library_shared {
+    name: "libiwnpi",
+    srcs: ["wcn_stubs.c"],
+    vendor: true,
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

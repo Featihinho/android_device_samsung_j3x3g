@@ -7,4 +7,8 @@ LOCAL_CFLAGS := -Wno-unused-parameter -DNEED_CRYPTO_MALLOC_SHIM -DNEED_SSL_CTX_C
 LOCAL_MODULE := libgpsshim
 LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+
+# [A10-fix-gpsshim]
+LOCAL_C_INCLUDES += frameworks/native/libs/sensor/include
+LOCAL_SHARED_LIBRARIES += libsensor liblog
 include $(BUILD_SHARED_LIBRARY)

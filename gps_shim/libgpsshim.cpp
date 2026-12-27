@@ -3,8 +3,8 @@
 #include <dlfcn.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <gui/SensorManager.h>
-#include <gui/SensorEventQueue.h>
+#include <sensor/SensorManager.h>
+#include <sensor/SensorEventQueue.h>
 #include <utils/String8.h>
 #include <utils/String16.h>
 #include <openssl/ssl.h>
@@ -30,6 +30,7 @@ android::sp<android::SensorEventQueue> reqo_shim_createEventQueue(void* /*thiz*/
 
 #undef CRYPTO_malloc
 #undef SSL_CTX_ctrl
+#undef SSLv3_client_method
 
 extern "C" {
 
@@ -102,5 +103,11 @@ long SSL_CTX_ctrl(SSL_CTX* ctx, int cmd, long larg, void* /*parg*/) {
     }
 }
 #endif
+
+// Android 10 BoringSSL removed SSLv3_client_method; redirect to TLS_client_method
+__attribute__((visibility("default")))
+const SSL_METHOD* SSLv3_client_method(void) {
+    return TLS_client_method();
+}
 
 } // extern "C"

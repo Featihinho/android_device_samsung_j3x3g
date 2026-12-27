@@ -1,0 +1,22 @@
+cc_library_shared {
+    name: "libstlport_j3x3g",
+    stem: "libstlport",
+    srcs: ["stlport_shim.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+}
+
+cc_library_shared {
+    name: "libstlport_j3x3g_vendor",
+    stem: "libstlport",
+    vendor: true,
+    srcs: ["stlport_shim.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+}
