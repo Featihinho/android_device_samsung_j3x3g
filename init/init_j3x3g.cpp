@@ -1,3 +1,4 @@
+#include <sys/system_properties.h>
 /*
    Copyright (c) 2013, The Linux Foundation. All rights reserved.
    Copyright (c) 2026, ReQo (SM-J320H / j3x3g)
@@ -31,11 +32,38 @@
 
 #include "vendor_init.h"
 #include "property_service.h"
-#include "log.h"
+#include <stdio.h>
+#include <android-base/logging.h>
+#include <android-base/properties.h>
+#define _INIT_FMT_LOG(sev, fmt, ...) do { char _b[256]; snprintf(_b, sizeof(_b), fmt, ##__VA_ARGS__); LOG(sev) << _b; } while (0)
+#ifndef ERROR
+#define ERROR(fmt, ...) _INIT_FMT_LOG(ERROR, fmt, ##__VA_ARGS__)
+#endif
+#ifndef INFO
+#define INFO(fmt, ...) _INIT_FMT_LOG(INFO, fmt, ##__VA_ARGS__)
+#endif
+#ifndef WARNING
+#define WARNING(fmt, ...) _INIT_FMT_LOG(WARNING, fmt, ##__VA_ARGS__)
+#endif
+
 #include "util.h"
 
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
+
+/* [A10-fix-libinit] Android 10 init API uyumluluk katmanı */
+#include <android-base/properties.h>
+using android::init::property_set;
+using android::init::import_kernel_cmdline;
+static inline std::string property_get(const std::string& key) {
+    return android::base::GetProperty(key, "");
+}
+static inline int property_get(const char* key, char* value, const char* default_value = "") {
+    std::string v = android::base::GetProperty(key, default_value ? default_value : "");
+    strncpy(value, v.c_str(), PROP_VALUE_MAX - 1);
+    value[PROP_VALUE_MAX - 1] = '\0';
+    return static_cast<int>(strlen(value));
+}
 
 static void import_kernel_hwrev(const std::string& key, const std::string& value, bool for_emulator)
 {
@@ -74,19 +102,26 @@ void vendor_load_properties()
 
     FILE* file = fopen(simslot_count_path, "r");
     if (file != NULL) {
-        simslot_count[0] = fgetc(file);
-        property_set("ro.multisim.simslotcount", simslot_count);
-        property_set("ro.msms.phone_count", simslot_count);
-        property_set("ro.modem.w.count", simslot_count);
-        property_set("persist.msms.phone_count", simslot_count);
-        if (simslot_count[0] == '2')
-            property_set("persist.radio.multisim.config", "dsds");
-
+        int c = fgetc(file);
         fclose(file);
+        if (c == '1' || c == '2') {
+            simslot_count[0] = static_cast<char>(c);
+            simslot_count[1] = '\0';
+            property_set("ro.multisim.simslotcount", simslot_count);
+            property_set("ro.msms.phone_count", simslot_count);
+            property_override("ro.modem.w.count", simslot_count);
+            property_set("persist.msms.phone_count", simslot_count);
+            if (simslot_count[0] == '2')
+                property_set("persist.radio.multisim.config", "dsds");
+            else
+                property_set("persist.radio.multisim.config", "ssss");
+        }
     }
 
-    /* Enforce clean SM-J320H / j3x3g identity (no j3x3gdx / j3x3gub pollution) */
-    property_override("ro.product.model", "SM-J320H");
+    /* Enforce Galaxy J3 (2016) user-facing model & clean j3x3g device identity */
+    property_override("ro.product.model", "Galaxy J3 (2016)");
+    property_override("ro.product.system.model", "Galaxy J3 (2016)");
+    property_override("ro.product.vendor.model", "Galaxy J3 (2016)");
     property_override("ro.product.device", "j3x3g");
     property_override("ro.product.name", "j3x3g");
     property_override("ro.build.product", "j3x3g");

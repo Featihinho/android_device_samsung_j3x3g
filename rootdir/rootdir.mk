@@ -11,8 +11,8 @@ PRODUCT_COPY_FILES += \
     device/samsung/j3x3g/rootdir/drdaemon.rc:root/drdaemon.rc \
     device/samsung/j3x3g/rootdir/engpc.rc:root/engpc.rc \
     device/samsung/j3x3g/rootdir/fstab.sc8830:root/fstab.sc8830 \
+    device/samsung/j3x3g/rootdir/fstab.sc8830:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.sc8830 \
     device/samsung/j3x3g/rootdir/gpsd.rc:root/gpsd.rc \
-    device/samsung/j3x3g/rootdir/hostapd.rc:root/hostapd.rc \
     device/samsung/j3x3g/rootdir/init.board.rc:root/init.board.rc \
     device/samsung/j3x3g/rootdir/init.cali.rc:root/init.cali.rc \
     device/samsung/j3x3g/rootdir/init.sc8830.rc:root/init.sc8830.rc \
@@ -23,7 +23,6 @@ PRODUCT_COPY_FILES += \
     device/samsung/j3x3g/rootdir/mfgloader.rc:root/mfgloader.rc \
     device/samsung/j3x3g/rootdir/modem_control.rc:root/modem_control.rc \
     device/samsung/j3x3g/rootdir/modemd.rc:root/modemd.rc \
-    device/samsung/j3x3g/rootdir/p2p_supplicant.rc:root/p2p_supplicant.rc \
     device/samsung/j3x3g/rootdir/prepare_param.rc:root/prepare_param.rc \
     device/samsung/j3x3g/rootdir/refnotify.rc:root/refnotify.rc \
     device/samsung/j3x3g/rootdir/rild.rc:root/rild.rc \
@@ -36,5 +35,5 @@ PRODUCT_COPY_FILES += \
     device/samsung/j3x3g/rootdir/umount_service.rc:root/umount_service.rc \
     device/samsung/j3x3g/rootdir/wcnd.rc:root/wcnd.rc \
     device/samsung/j3x3g/rootdir/wlandutservice.rc:root/wlandutservice.rc \
-    device/samsung/j3x3g/rootdir/wpa_supplicant.rc:root/wpa_supplicant.rc \
+    device/samsung/j3x3g/rootdir/wpa_supplicant.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi.supplicant@1.2-service.rc \
     device/samsung/j3x3g/rootdir/zram.rc:root/zram.rc

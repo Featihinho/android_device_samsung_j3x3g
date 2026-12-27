@@ -11,9 +11,9 @@ on early-init
     write /proc/sys/kernel/core_pattern /dev/null
 # radio pipe
     mkdir /dev/rpipe 0550 radio radio
-    pipe 666 /dev/rpipe/ril.vt.0
-    pipe 666 /dev/rpipe/ril.vt.1
-    pipe 666 /dev/rpipe/ril.vt.2
+# [A10-init-fix]     pipe 666 /dev/rpipe/ril.vt.0
+# [A10-init-fix]     pipe 666 /dev/rpipe/ril.vt.1
+# [A10-init-fix]     pipe 666 /dev/rpipe/ril.vt.2
 
 on init
     # Support Preload install apks
@@ -39,9 +39,10 @@ on init
     chown system system /sys/class/sec/tsp/cmd
 
 on fs
-    ubiattach 0 ubipac
+# [A10-init-fix]     ubiattach 0 ubipac
     mount_all /fstab.sc8830
     # Native 4-stream LZO ZRAM (512 MB via fstab.sc8830)
+    write /sys/block/zram0/comp_algorithm lz4
     write /sys/block/zram0/max_comp_streams 4
     write /proc/sys/vm/page-cluster 0
     swapon_all /fstab.sc8830
@@ -70,6 +71,14 @@ on post-fs
     chown system graphics /dev/mali0
     chown system graphics /dev/ion
     chown system graphics /dev/sprd_gsp
+    chmod 0660 /dev/sprd_sensor
+    chown system camera /dev/sprd_sensor
+    chmod 0660 /dev/sprd_scale
+    chown system camera /dev/sprd_scale
+    chmod 0660 /dev/sprd_rotation
+    chown system camera /dev/sprd_rotation
+    chmod 0660 /dev/sprd_isp
+    chown system camera /dev/sprd_isp
 
 on post-fs-data
     copy /system/etc/bluetooth/bt_stack.conf /data/misc/bluedroid/bt_stack.conf
@@ -90,7 +99,7 @@ on early-boot
 
     # Support audio loopback test
     mkdir /dev/pipe 0755 system system
-    pipe 666 /dev/pipe/mmi.audio.ctrl
+# [A10-init-fix]     pipe 666 /dev/pipe/mmi.audio.ctrl
 
     chmod 220 /proc/cpt/cp_crash
     chmod 660 /proc/cpt/wdtirq
@@ -262,8 +271,7 @@ on property:ro.debuggable=1
     chmod 777 /sys/kernel/debug/sprd-regulator/vddcore/voltage
     chmod 755 /sys/kernel/debug
     write /proc/sys/fs/suid_dumpable 1
-    write /sys/module/smsg/parameters/debug_enable 1
-
+    write /sys/module/smsg/parameters/debug_enable 0
 on property:ro.modem.w.count=1
     write /proc/sim/0 w
 
@@ -277,8 +285,7 @@ on property:ro.modem.w.count=3
     write /proc/sim/2 w
 
 on property:sys.boot_completed=1
-    write /sys/kernel/mm/ksm/run   1
-
+    write /sys/kernel/mm/ksm/run 0
 # set TCP buffer thresholds for each network type
     write /proc/sys/net/core/rmem_max 8388608
 
@@ -316,6 +323,9 @@ on property:persist.modem.w.enable=1
     symlink /dev/spipe_w6 /dev/vbpipe6
     start refnotify_w
     start cp_diskserver_w
+    # J3X3G_FAZ5_39: Start modem_control & modemd before class late_start rild to avoid 50s AT timeout on cold boot
+    start modem_control
+    start modemd
 
 # Support Preload install apks
 on property:persist.sys.storage_preload=1

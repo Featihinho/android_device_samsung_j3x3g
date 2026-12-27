@@ -2,10 +2,14 @@
 
 
 on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     # Create directory for hostapd
     mkdir /data/hostapd 0770 system wifi
     # give system access to wpa_supplicant.conf for backup and restore
-    mkdir /data/misc/wifi 0770 wifi system
+    mkdir /data/misc/wifi 0775 wifi system
+    chmod 0775 /data/misc/wifi
     chmod 0660 /data/misc/wifi/wpa_supplicant.conf
     mkdir /data/misc/wifi/sockets 0770 wifi wifi
     mkdir /data/misc/wifi/wpa_supplicant 0770 wifi wifi
@@ -14,7 +18,7 @@ on post-fs-data
     mkdir /data/system 0770 system system
     mkdir /etc/wifi 0770 wifi wifi
     write /data/misc/wifi/fwpath sta_mode
-    chmod 660 /data/misc/wifi/fwpath
+    chmod 0666 /data/misc/wifi/fwpath
     chown wifi wifi /data/misc/wifi/fwpath
     mkdir /data/misc/dhcp 0775 dhcp dhcp
     chown dhcp dhcp /data/misc/dhcp
@@ -32,7 +36,7 @@ on post-fs-data
     # for WIFI Version
     write /data/.wifiver.info 0
     chown system wifi /data/.wifiver.info
-    chmod 0664 /data/.wifiver.info
+    chmod 0666 /data/.wifiver.info
 
 # permissions for wifi
     chmod 644 /system/etc/firmware/sc2331_fdl.bin
@@ -48,7 +52,7 @@ on fs
     # for WIFI MAC address
     mkdir /efs/wifi 0775 radio system
     chown system wifi /efs/wifi/.mac.info
-    chmod 0660 /efs/wifi/.mac.info
+    chmod 0644 /efs/wifi/.mac.info
 
 
 
@@ -61,3 +65,8 @@ on property:init.svc.macloader=stopped
 on property:init.svc.dhcpcd_ibss=running
     start olsrd
 
+service wcn_cp2_init /system/bin/wcnd_cli wcn WIFI-OPEN
+    class late_start
+    user system
+    group system shell wifi bluetooth
+    oneshot

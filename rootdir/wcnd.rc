@@ -2,11 +2,10 @@ service wcnd /system/bin/wcnd
     class core
     #   we will start as root and wcnd will switch to user system
     # user system (starts as root, drops to system like stock)
-    group system shell wifi inet bluetooth net_bt_stack
-    oneshot
+    group system shell wifi inet bluetooth
 
 service wcnd_eng /system/bin/wcnd -G
     class core
-    group system shell wifi inet bluetooth net_bt_stack
+    group system shell wifi inet bluetooth
     disabled
     oneshot

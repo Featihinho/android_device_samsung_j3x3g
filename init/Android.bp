@@ -1,0 +1,19 @@
+cc_library_static {
+    name: "libinit_j3x3g",
+    recovery_available: true,
+    srcs: [
+        "init_j3x3g.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-DANDROID_TARGET=\"sc8830\"",
+    ],
+    include_dirs: [
+        "external/selinux/libselinux/include",
+        "system/core/property_service/libpropertyinfoparser/include",
+        "bionic/libc/system_properties/include",
+        "system/core/base/include",
+        "system/core/init",
+    ],
+    static_libs: ["libbase"],
+}

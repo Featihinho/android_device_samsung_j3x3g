@@ -7,7 +7,7 @@ on early-init
 
     # Set the security context for the init process.
     # This should occur before anything else (e.g. ueventd) is started.
-    setcon u:r:init:s0
+# [A10-init-fix]     setcon u:r:init:s0
 
     start ueventd
     start healthd
@@ -91,7 +91,7 @@ on boot
 # SPRD: add adb in recovery @{
 on adb_enable
     write /sys/class/android_usb/android0/iManufacturer Spreadtrum
-    write /sys/class/android_usb/android0/iProduct Spreadtrum Phone
+    write /sys/class/android_usb/android0/iProduct "Spreadtrum Phone"
     write /sys/class/android_usb/android0/iSerial $ro.serialno
     write /sys/class/android_usb/android0/f_rndis/manufacturer Spreadtrum
     write /sys/class/android_usb/android0/f_rndis/vendorID 8
@@ -106,7 +106,7 @@ on adb_enable
 # @}
 # Load properties from /system/ + /factory after fs mount.
 on load_all_props_action
-    load_all_props
+# [A10-init-fix]     load_all_props
 
 # Mount filesystems and start core system services.
 on late-init
@@ -124,7 +124,7 @@ on late-init
     trigger boot
 
 on property:sys.powerctl=*
-   powerctl ${sys.powerctl}
+# [A10-init-fix]    powerctl ${sys.powerctl}
 
 	
 service modem_control /system/bin/modem_control
@@ -181,14 +181,14 @@ on cali
 service wcnd-cali /system/bin/wcnd
     class cali
     user root
-    group root system shell wifi inet net_bt_stack
+    group root system shell wifi inet bluetooth
     seclabel u:r:wcnd:s0
 
 
 service wcnd_eng-cali /system/bin/wcnd -G
     class cali
     user root
-    group root system shell wifi inet net_bt_stack
+    group root system shell wifi inet bluetooth
     disabled
     oneshot
     seclabel u:r:wcnd:s0

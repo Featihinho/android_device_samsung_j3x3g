@@ -35,7 +35,7 @@
 
 
 /dev/ubi0_*             0660     system      system
-/dev/block/mmcblk0p*    0660     system      system
+/dev/block/mmcblk0p*    0660     root        system
 /dev/vser               0660     system      system
 /dev/ttyHS0             0600     bluetooth   bluetooth
 /dev/ttyGS*             0660     system      system

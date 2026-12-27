@@ -1,9 +1,9 @@
 import /init.wifi.rc
 import /download.rc
 import /wcnd.rc
-import /wpa_supplicant.rc
-import /p2p_supplicant.rc
-import /hostapd.rc
+# [A10-wifi-hidl] import /wpa_supplicant.rc
+# [A10-wifi-hidl] import /p2p_supplicant.rc
+# [A10-wifi-hidl] import /hostapd.rc
 import /macloader.rc
 import /modem_control.rc
 import /modemd.rc
@@ -14,7 +14,7 @@ import /rild.rc
 import /gpsd.rc
 
 on init
-    export LD_SHIM_LIBS /system/bin/gpsd|libgpsshim.so:/system/bin/rild|librilshim.so:/system/lib/libril.so|librilshim.so:/system/lib/libreference-ril_sp.so|librilshim.so
+    export LD_SHIM_LIBS /system/bin/gpsd|libgpsshim.so:/vendor/bin/hw/android.hardware.camera.provider@2.4-service|libshim_camera.so
 
     # SEC_SELINUX
     # for audit message
@@ -64,25 +64,23 @@ on early-boot
     chown system root /proc/cptl/fixnv
     chown system root /proc/cptl/runnv
 
-    # Remove symlinks to avoid issues with migrate after nandroid restores
-    # Will be recreated at end of boot
-    rm /data/data/com.android.providers.telephony/databases/telephony.db
-    rm /data/data/com.android.providers.telephony/shared_prefs/preferred-apn.xml
+    # J3X3G_EARLY_BACKLIGHT_PERM: set before class_start hal (vendor.light-hal-2-0)
+    chown system system /sys/class/backlight/panel/brightness
+    chmod 0664 /sys/class/backlight/panel/brightness
+    chown radio system /sys/class/lcd/panel/power_reduce
+    chmod 0644 /sys/class/lcd/panel/power_reduce
+    chown system system /sys/class/backlight/panel/auto_brightness
+    chmod 0664 /sys/class/backlight/panel/auto_brightness
+    chown radio system /sys/class/lcd/panel/temperature
+    chmod 0664 /sys/class/lcd/panel/temperature
+    chown system system /sys/class/backlight/panel/weakness_hbm_comp
+    chmod 0644 /sys/class/backlight/panel/weakness_hbm_comp
 
 on boot
+    # J3X3G_FAZ5_21_ENFORCING: ensure /dev/stune/* gets cgroup context for zygote/system_app
+    restorecon_recursive /dev/stune
 
 # Stock LCD, backlight, mDNIe, sensor, and CPW procfs permissions
-#LCD
-	chown system system /sys/class/backlight/panel/brightness
-	chmod 0664 /sys/class/backlight/panel/brightness
-	chown radio system /sys/class/lcd/panel/power_reduce
-	chmod 0644 /sys/class/lcd/panel/power_reduce	
-	chown system system /sys/class/backlight/panel/auto_brightness
-	chmod 0664 /sys/class/backlight/panel/auto_brightness
-	chown radio system /sys/class/lcd/panel/temperature
-	chmod 0664 /sys/class/lcd/panel/temperature
-	chown system system /sys/class/backlight/panel/weakness_hbm_comp
-	chmod 0644 /sys/class/backlight/panel/weakness_hbm_comp
 
 # mdnie
 	chown system media_rw /sys/class/mdnie/mdnie/scenario
@@ -133,6 +131,15 @@ on boot
     chown system radio /sys/class/sensors/proximity_sensor/thresh_low
     chown system radio /sys/class/sensors/proximity_sensor/prox_offset_pass
     chown system radio /sys/class/sensors/proximity_sensor/prox_trim
+# J3X3G_FAZ5_7_SENSORS_PERM_FIX
+    chown system radio /sys/class/sensors/sensor_dev/flush
+    chmod 0660 /sys/class/sensors/sensor_dev/flush
+    chown system input /sys/class/input/input4/enable
+    chmod 0660 /sys/class/input/input4/enable
+    chown system input /sys/class/input/input5/enable
+    chmod 0660 /sys/class/input/input5/enable
+    chown system input /sys/class/input/input5/poll_delay
+    chmod 0660 /sys/class/input/input5/poll_delay
 
 
     # CPW WCDMA modem procfs permissions
@@ -154,6 +161,7 @@ on boot
     chown system root /proc/cpw/runnv
 # Camera fb0 symlink and flash/media permissions
     symlink /dev/graphics/fb0 /dev/fb0
+    chmod 0666 /dev/graphics/fb0
     chown system radio /sys/class/camera/flash/rear_flash
     chmod 0664 /sys/class/camera/flash/rear_flash
 
@@ -204,15 +212,15 @@ on boot
     chown radio system /efs/bluetooth
     chmod 0775 /efs/bluetooth
     setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"
-    chown bluetooth net_bt_stack ro.bt.bdaddr_path
-    chown radio net_bt_stack /efs/bluetooth/bt_addr
+    chown bluetooth bluetooth ro.bt.bdaddr_path
+    chown radio bluetooth /efs/bluetooth/bt_addr
     chmod 0640 /efs/bluetooth/bt_addr
 
 #lun
     write /sys/class/android_usb/android0/f_mass_storage/board_support_luns 1
 
 # SSWAP
-    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/swappiness 80
 
 # bluetooth
     chmod 660 /dev/ttyS0
@@ -223,7 +231,9 @@ on boot
     chmod 660 /sys/devices/70000000.uart/uart_conf
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
-    chown bluetooth net_bt_stack /dev/ttyS0
+    chown bluetooth bluetooth /dev/ttyS0
+    chown bluetooth bluetooth /proc/bluetooth/sleep/proto
+    chown bluetooth bluetooth /proc/bluetooth/sleep/btwrite
 
 #for Bluesleep
     chown bluetooth system /proc/bluetooth/sleep/proto
@@ -267,17 +277,23 @@ on boot
     chown system system /sys/class/sec/sec_touchkey/touchkey_raw_recent
     chown system system /sys/class/sec/sec_touchkey/touchkey_raw_back
     chown system system /sys/class/sec/sec_touchkey/touchkey_firm_update
-
-# Symlink telephony.db and preferred-apn.xml
-    mkdir /data/data/com.android.providers.telephony 0700 radio radio
-    mkdir /data/data/com.android.providers.telephony/databases 0700 radio radio
-    mkdir /data/data/com.android.providers.telephony/shared_prefs 0700 radio radio
-
-    symlink /data/user_de/0/com.android.providers.telephony/databases/telephony.db /data/data/com.android.providers.telephony/databases/telephony.db
-    symlink /data/user_de/0/com.android.providers.telephony/shared_prefs/preferred-apn.xml /data/data/com.android.providers.telephony/shared_prefs/preferred-apn.xml
-
-
 on post-fs-data
+    # [A10-telephony-fix] Clean legacy Nougat symlinks and ensure Direct Boot DE telephony DB perms
+    rm /data/data/com.android.providers.telephony/databases/telephony.db
+    rm /data/data/com.android.providers.telephony/databases/telephony.db-journal
+    rm /data/data/com.android.providers.telephony/databases/telephony.db-wal
+    rm /data/data/com.android.providers.telephony/databases/telephony.db-shm
+    rm /data/data/com.android.providers.telephony/shared_prefs/preferred-apn.xml
+    mkdir /data/user_de/0/com.android.providers.telephony 0771 radio radio
+    mkdir /data/user_de/0/com.android.providers.telephony/databases 0771 radio radio
+    mkdir /data/user_de/0/com.android.providers.telephony/shared_prefs 0771 radio radio
+    chown radio radio /data/user_de/0/com.android.providers.telephony
+    chown radio radio /data/user_de/0/com.android.providers.telephony/databases
+    chown radio radio /data/user_de/0/com.android.providers.telephony/databases/telephony.db
+    chown radio radio /data/user_de/0/com.android.providers.telephony/databases/telephony.db-journal
+    chmod 0660 /data/user_de/0/com.android.providers.telephony/databases/telephony.db
+    restorecon_recursive /data/user_de/0/com.android.providers.telephony
+    restorecon_recursive /data/data/com.android.providers.telephony
 
     # Allow cameraserver (gid audio) access to /data/misc/media/sensor.file
     mkdir /data/misc/media 0775 media audio
@@ -305,7 +321,7 @@ on post-fs-data
     # SEC_SELINUX
     mkdir /data/misc/audit 0775 audit system 
 
-    /* SPRD: For saving the hprof */
+# [A10-rc-ccomment]     /* SPRD: For saving the hprof */
     mkdir /data/misc/hprofs 0770 system system
 
     # SA, System SW, SAMSUNG create log directory
@@ -358,8 +374,8 @@ on post-fs
 
 # set LMK watermark as {12M,16M,18M,26M,34M,42M}
 on property:lmk.autocalc=false
-    write /sys/module/lowmemorykiller/parameters/adj 0,1,3,9,11,15
-    write /sys/module/lowmemorykiller/parameters/minfree 3072,4096,4608,6656,8704,10752
+    # [J3X3G_FAZ1_DEDUP] write /sys/module/lowmemorykiller/parameters/adj 0,1,3,9,11,15
+    # [J3X3G_FAZ1_DEDUP] write /sys/module/lowmemorykiller/parameters/minfree 3072,4096,4608,6656,8704,10752
     setprop sys.lmk.adj "0,1,3,9,11,15"
     setprop sys.lmk.minfree "3072,4096,4608,6656,8704,10752"
 
@@ -381,34 +397,54 @@ on property:sys.boot_completed=1
     # Performance and memory tuning (eMMC, interactive governor, hotplug, VM, and ZRAM)
     # 1) eMMC flash I/O tuning (low latency)
     write /sys/block/mmcblk0/queue/scheduler deadline
-    write /sys/block/mmcblk0/queue/read_ahead_kb 256
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    write /sys/block/mmcblk0/queue/nr_requests 128
     write /sys/block/mmcblk0/queue/add_random 0
     write /sys/block/mmcblk0/queue/iostats 0
     write /sys/block/mmcblk0/queue/rq_affinity 2
+    write /sys/block/mmcblk0/queue/iosched/read_expire 150
+    write /sys/block/mmcblk0/queue/iosched/write_expire 1500
+    write /sys/block/mmcblk0/queue/iosched/writes_starved 4
+    write /sys/block/mmcblk0/queue/iosched/fifo_batch 8
+    write /sys/block/mmcblk0/queue/iosched/front_merges 0
 
-    # 2) SC8830 4x Cortex-A7 interactive governor tuning (768/1000/1200/1300 MHz)
-    write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 1200000
-    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 75
-    write /sys/devices/system/cpu/cpufreq/interactive/target_loads "70 1000000:75 1200000:80 1300000:85"
-    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay "15000 1200000:25000"
+    # 2) SC8830 4x Cortex-A7 interactive governor tuning (768/1000/1200/1300 MHz) [J3X3G_FAZ5_21_PERF]
+    write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 1300000
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 45
+    write /sys/devices/system/cpu/cpufreq/interactive/target_loads "55 1000000:65 1200000:75 1300000:85"
+    write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 10000
     write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 40000
-    write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 20000
-    write /sys/devices/system/cpu/cpufreq/interactive/timer_slack 40000
-    write /sys/devices/system/cpu/cpufreq/interactive/boostpulse_duration 120000
+    write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 15000
+    write /sys/devices/system/cpu/cpufreq/interactive/timer_slack 20000
+    write /sys/devices/system/cpu/cpufreq/interactive/boostpulse_duration 250000
     write /sys/devices/system/cpu/cpufreq/interactive/io_is_busy 1
 
-    # 3) SPRD CPU hotplug responsiveness
+    # 3) SPRD CPU hotplug responsiveness (J3X3G_FAZ5_13_INIT: PowerHAL 2-core screen-on floor)
+    chown system system /sys/devices/system/cpu/cpuhotplug/cpu_num_min_limit
+    chmod 0664 /sys/devices/system/cpu/cpuhotplug/cpu_num_min_limit
     write /sys/devices/system/cpu/cpuhotplug/io_is_busy 1
-    write /sys/devices/system/cpu/cpuhotplug/cpu_score_up_threshold 80
-    write /sys/devices/system/cpu/cpuhotplug/cpu_down_count 5
+    write /sys/devices/system/cpu/cpuhotplug/cpu_score_up_threshold 25
+    write /sys/devices/system/cpu/cpuhotplug/cpu_down_threshold 10
+    write /sys/devices/system/cpu/cpuhotplug/cpu_down_count 40
+    write /sys/devices/system/cpu/cpuhotplug/cpu_num_min_limit 2
 
-    # 4) VM & LMK tuning for 1.4 GB RAM + 512 MB LZO ZRAM (low_ram=false)
-    write /proc/sys/vm/swappiness 60
+    # 3b) Mali-400 MP2: silence debug spam + 384 MHz active floor (pm_runtime gates idle)
+    write /sys/module/mali/parameters/mali_debug_level 0
+    write /sys/module/mali/parameters/gpu_freq_min_limit 384000
+
+    # 4) VM & LMK tuning for 1.4 GB RAM + 512 MB LZ4 ZRAM + GApps (never kill adj 0 at 48MB!) [J3X3G_FAZ5_21_VM]
+    write /proc/sys/vm/min_free_kbytes 8192
+    write /proc/sys/vm/extra_free_kbytes 4096
+    write /proc/sys/vm/swappiness 100
     write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/vfs_cache_pressure 100
-    write /proc/sys/vm/dirty_ratio 20
+    write /proc/sys/vm/vfs_cache_pressure 150
+    write /proc/sys/vm/stat_interval 10
+    write /proc/sys/vm/laptop_mode 0
+    write /proc/sys/vm/dirty_ratio 15
     write /proc/sys/vm/dirty_background_ratio 5
-    write /sys/module/lowmemorykiller/parameters/minfree 8192,10240,12288,16384,20480,24576
+    write /sys/module/lowmemorykiller/parameters/adj 0,100,200,250,900,950
+    write /sys/module/lowmemorykiller/parameters/minfree 3072,4608,6144,9216,16384,22528
+    write /sys/module/lowmemorykiller/parameters/debug_level 0
 
 # Activate page order tracing
 on property:sys.sysctl.porder_trace=*
