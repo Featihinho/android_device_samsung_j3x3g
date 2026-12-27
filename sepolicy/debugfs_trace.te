@@ -2,6 +2,6 @@
 dontaudit audioserver debugfs:file { getattr open write };
 dontaudit bootanim debugfs:file { getattr open write };
 dontaudit cameraserver debugfs:file { getattr open write };
-dontaudit dex2oat debugfs:file { getattr open write };
+# [A10-unk-dex2oat] disabled
 dontaudit zygote debugfs:file { getattr open write };
 dontaudit bluetooth debugfs:file { getattr open read };

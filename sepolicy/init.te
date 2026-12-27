@@ -1,9 +1,24 @@
 # Allow debugfs tracing_on write on Linux 3.10.65
 allow init debugfs:file { open write };
 
-# Allow LD_SHIM_LIBS (librilshim.so) for rild in enforcing mode
+# Allow LD_SHIM_LIBS (librilshim.so, libshim_camera.so, libgpsshim.so) in enforcing mode
 allow init rild:process noatsecure;
+allow init hal_camera_default:process noatsecure;
+allow init sprd_gpsd:process noatsecure;
 
 # Allow init swapon_all on zram_block_device
 allow init zram_block_device:blk_file rw_file_perms;
 allow init sysfs_zram:file w_file_perms;
+
+# J3X3G_FAZ5_22_ENFORCING: Early-boot sysfs/procfs tuning & /dev/stune restorecon
+allow init device:dir relabelfrom;
+allow init cgroup:dir relabelto;
+allow init cgroup:file rw_file_perms;
+allow init sysfs:file setattr;
+allow init sysfs_bt_uart:file setattr;
+allow init { sysfs_emmc_queue sysfs_sensors sysfs_camera sysfs_batteryinfo sysfs_devices_system_cpu sysfs_lowmemorykiller sysfs_mali sysfs_smsg }:file { open write setattr };
+allow init { proc proc_bluetooth_writable proc_sprd_wcn }:file { open write setattr };
+
+# J3X3G_FAZ5_23_ENFORCING: SAR mount_all /efs & /productinfo mountpoints + block devices
+allow init { efs_file prod_file }:dir { mounton create_dir_perms };
+allow init { efs_block_device prod_block_device }:blk_file rw_file_perms;

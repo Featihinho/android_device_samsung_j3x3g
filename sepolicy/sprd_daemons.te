@@ -1,0 +1,228 @@
+# J3X3G_FAZ5_21_ENFORCING: Clean Android 10 coredomain policies for SPRD daemons
+# Required in enforcing mode because Android 10 init refuses services without a domain transition.
+
+# --- 1. wcnd (WCN CP2 manager & wcnd_cli) ---
+type wcnd, domain;
+typeattribute wcnd coredomain;
+init_daemon_domain(wcnd)
+
+allow wcnd self:capability { setuid setgid net_admin kill };
+allow wcnd self:netlink_socket create_socket_perms_no_ioctl;
+allow wcnd self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow wcnd self:udp_socket create_socket_perms;
+allow wcnd self:tcp_socket create_stream_socket_perms;
+allow wcnd self:unix_stream_socket create_stream_socket_perms;
+
+allow wcnd spipe_device:chr_file rw_file_perms;
+allow wcnd slog_device:chr_file rw_file_perms;
+allow wcnd wcn_device:chr_file rw_file_perms;
+allow wcnd serial_device:chr_file rw_file_perms;
+allow wcnd hci_attach_dev:chr_file rw_file_perms;
+allow wcnd fm_device:chr_file rw_file_perms;
+
+allow wcnd proc_sprd_wcn:file rw_file_perms;
+allow wcnd proc_cmdline:file r_file_perms;
+allow wcnd proc:file r_file_perms;
+allow wcnd proc_net:file r_file_perms;
+allow wcnd proc_bluetooth_writable:file rw_file_perms;
+allow wcnd sysfs:dir r_dir_perms;
+allow wcnd sysfs:file r_file_perms;
+
+allow wcnd prod_file:dir { search write add_name open read getattr };
+allow wcnd prod_file:file create_file_perms;
+allow wcnd wifi_data_file:dir { search write add_name open read getattr };
+allow wcnd wifi_data_file:file create_file_perms;
+allow wcnd bluetooth_data_file:dir { search write add_name remove_name getattr setattr open read };
+allow wcnd bluetooth_data_file:file create_file_perms;
+allow wcnd efs_file:dir search;
+allow wcnd wifi_efs_file:dir r_dir_perms;
+allow wcnd wifi_efs_file:file r_file_perms;
+allow wcnd system_data_file:file r_file_perms;
+
+allow wcnd download:unix_stream_socket connectto;
+allow wcnd netd:unix_stream_socket connectto;
+allow wcnd socket_device:sock_file rw_file_perms;
+allow wcnd bluetooth:dir r_dir_perms;
+allow wcnd bluetooth:file r_file_perms;
+allow wcnd bluetooth:process signal;
+allow wcnd hal_wifi_supplicant_default:dir r_dir_perms;
+allow wcnd hal_wifi_supplicant_default:file r_file_perms;
+allow wcnd hal_wifi_supplicant_default:process signal;
+
+allow wcnd shell_exec:file rx_file_perms;
+allow wcnd toolbox_exec:file rx_file_perms;
+allow wcnd system_file:file rx_file_perms;
+
+set_prop(wcnd, system_prop)
+set_prop(wcnd, ctl_default_prop)
+
+# --- 2. download (WCN firmware downloader) ---
+type download, domain;
+typeattribute download coredomain;
+init_daemon_domain(download)
+
+allow download self:netlink_socket create_socket_perms_no_ioctl;
+allow download self:udp_socket create_socket_perms;
+allow download self:unix_stream_socket create_stream_socket_perms;
+allow download wcn_device:chr_file rw_file_perms;
+allow download serial_device:chr_file rw_file_perms;
+allow download slog_device:chr_file rw_file_perms;
+allow download spipe_device:chr_file rw_file_perms;
+allow download proc:file r_file_perms;
+allow download proc_sprd_wcn:file rw_file_perms;
+allow download prod_file:dir { search open read write add_name };
+allow download prod_file:file create_file_perms;
+allow download block_device:dir search;
+allow download shell_exec:file rx_file_perms;
+allow download system_file:file rx_file_perms;
+set_prop(download, system_prop)
+set_prop(download, ctl_default_prop)
+
+# --- 3. sprd_modem (modemd & phoneserver) ---
+type sprd_modem, domain;
+typeattribute sprd_modem coredomain;
+type sprd_modem_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(sprd_modem)
+
+allow sprd_modem self:capability { setuid setgid net_admin net_raw kill };
+allow sprd_modem self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow sprd_modem self:udp_socket create_socket_perms;
+allow sprd_modem self:unix_stream_socket create_stream_socket_perms;
+allow sprd_modem self:unix_dgram_socket create_socket_perms;
+
+allow sprd_modem spipe_device:chr_file rw_file_perms;
+allow sprd_modem tty_device:chr_file rw_file_perms;
+allow sprd_modem slog_device:chr_file rw_file_perms;
+allow sprd_modem bm_device:chr_file rw_file_perms;
+allow sprd_modem devpts:chr_file { rw_file_perms setattr };
+allow sprd_modem device:dir { write add_name remove_name };
+allow sprd_modem device:lnk_file { create unlink };
+binder_call(sprd_modem, hwservicemanager)
+binder_call(hwservicemanager, sprd_modem)
+allow hwservicemanager sprd_modem:dir search;
+allow hwservicemanager sprd_modem:file r_file_perms;
+allow hwservicemanager sprd_modem:process getattr;
+binder_call(sprd_modem, system_suspend_server)
+binder_call(system_suspend_server, sprd_modem)
+allow sprd_modem system_suspend_hwservice:hwservice_manager find;
+
+allow sprd_modem proc:file rw_file_perms;
+allow sprd_modem sysfs:dir r_dir_perms;
+allow sprd_modem sysfs:file r_file_perms;
+allow sprd_modem sysfs_wake_lock:file rw_file_perms;
+
+allow sprd_modem prod_file:dir { search open read write add_name remove_name };
+allow sprd_modem prod_file:file create_file_perms;
+allow sprd_modem efs_file:dir r_dir_perms;
+allow sprd_modem efs_file:file r_file_perms;
+allow sprd_modem radio_data_file:dir create_dir_perms;
+allow sprd_modem radio_data_file:file create_file_perms;
+allow sprd_modem block_device:dir search;
+
+allow sprd_modem rild:unix_stream_socket connectto;
+allow sprd_modem radio:unix_stream_socket connectto;
+allow sprd_modem ext_data:unix_stream_socket connectto;
+allow sprd_modem shell_exec:file rx_file_perms;
+allow sprd_modem toolbox_exec:file rx_file_perms;
+allow sprd_modem system_file:file rx_file_perms;
+
+set_prop(sprd_modem, radio_prop)
+set_prop(sprd_modem, net_radio_prop)
+set_prop(sprd_modem, system_prop)
+set_prop(sprd_modem, ctl_default_prop)
+get_prop(sprd_modem, hwservicemanager_prop)
+# J3X3G_FAZ5_39: Silence legacy modemd ctl.start probes for Android 5/6 service names (ril-daemon/ril-daemon2)
+dontaudit sprd_modem ctl_start_prop:property_service set;
+
+# --- 4. sprd_gpsd (Broadcom BCM47520 gpsd) ---
+type sprd_gpsd, domain;
+typeattribute sprd_gpsd coredomain;
+type sprd_gpsd_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(sprd_gpsd)
+
+allow sprd_gpsd self:capability { net_raw setuid setgid };
+allow sprd_gpsd self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow sprd_gpsd self:netlink_socket create_socket_perms_no_ioctl;
+allow sprd_gpsd self:netlink_route_socket create_socket_perms_no_ioctl;
+allow sprd_gpsd self:udp_socket create_socket_perms;
+allow sprd_gpsd self:tcp_socket create_stream_socket_perms;
+allow sprd_gpsd self:unix_stream_socket create_stream_socket_perms;
+
+allow sprd_gpsd serial_device:chr_file rw_file_perms;
+allow sprd_gpsd tty_device:chr_file rw_file_perms;
+allow sprd_gpsd wcn_device:chr_file rw_file_perms;
+allow sprd_gpsd sysfs_wake_lock:file rw_file_perms;
+allow sprd_gpsd sysfs:dir r_dir_perms;
+allow sprd_gpsd sysfs:file rw_file_perms;
+
+allow sprd_gpsd sprd_gps_data_file:dir create_dir_perms;
+allow sprd_gpsd sprd_gps_data_file:file create_file_perms;
+allow sprd_gpsd sprd_gps_data_file:fifo_file create_file_perms;
+allow system_server sprd_gps_data_file:dir rw_dir_perms;
+allow system_server sprd_gps_data_file:fifo_file create_file_perms;
+allow sprd_gpsd gnss_file:dir create_dir_perms;
+allow sprd_gpsd gnss_file:file create_file_perms;
+allow sprd_gpsd net_data_file:dir r_dir_perms;
+allow sprd_gpsd wifi_data_file:dir r_dir_perms;
+allow sprd_gpsd wifi_data_file:file r_file_perms;
+allow sprd_gpsd rild:unix_stream_socket connectto;
+allow sprd_gpsd sprd_modem:unix_stream_socket connectto;
+allow sprd_gpsd system_server:unix_stream_socket connectto;
+allow sprd_gpsd system_data_file:fifo_file rw_file_perms;
+allow sprd_gpsd system_data_file:file r_file_perms;
+
+# --- 5. macloader (Wi-Fi MAC loader oneshot) ---
+type macloader, domain;
+typeattribute macloader coredomain;
+init_daemon_domain(macloader)
+
+allow macloader self:capability { net_admin net_raw sys_module };
+dontaudit macloader self:capability dac_override;
+allow macloader self:udp_socket create_socket_perms;
+allow macloader efs_file:dir search;
+allow macloader wifi_efs_file:dir r_dir_perms;
+allow macloader wifi_efs_file:file r_file_perms;
+allow macloader wifi_data_file:dir { search write add_name open read };
+allow macloader wifi_data_file:file create_file_perms;
+allow macloader system_data_file:file r_file_perms;
+allow macloader rootfs:file r_file_perms;
+
+# --- 6. modem_control & cp_diskserver (SPRD modem loaders) ---
+type modem_control, domain;
+typeattribute modem_control coredomain;
+init_daemon_domain(modem_control)
+
+allow modem_control self:capability { net_admin sys_nice };
+allow modem_control self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow modem_control self:unix_stream_socket create_stream_socket_perms;
+allow modem_control spipe_device:chr_file rw_file_perms;
+allow modem_control slog_device:chr_file rw_file_perms;
+allow modem_control bm_device:chr_file rw_file_perms;
+allow modem_control tty_device:chr_file rw_file_perms;
+allow modem_control sysfs_wake_lock:file rw_file_perms;
+allow modem_control proc:file r_file_perms;
+allow modem_control proc_cmdline:file r_file_perms;
+allow modem_control proc_sprd_wcn:dir search;
+allow modem_control proc_sprd_wcn:file rw_file_perms;
+allow modem_control prod_file:dir { search open read write add_name remove_name };
+allow modem_control prod_file:file create_file_perms;
+allow modem_control block_device:dir search;
+allow sprd_modem modem_control:unix_stream_socket connectto;
+set_prop(modem_control, system_prop)
+set_prop(modem_control, ctl_default_prop)
+
+type cp_diskserver, domain;
+typeattribute cp_diskserver coredomain;
+init_daemon_domain(cp_diskserver)
+
+allow cp_diskserver spipe_device:chr_file rw_file_perms;
+allow cp_diskserver block_device:dir search;
+allow cp_diskserver block_device:lnk_file read;
+allow cp_diskserver mmcblk_device:blk_file rw_file_perms;
+allow cp_diskserver prod_file:dir { search open read write add_name };
+allow cp_diskserver prod_file:file create_file_perms;
+
+# J3X3G_FAZ5_37: Additional Enforcing rules for refnotify_w (/dev/spipe_w8 + time sync)
+allow refnotify self:unix_stream_socket create_stream_socket_perms;
+allow refnotify cache_file:fifo_file { getattr read open write create };
+allow refnotify sysfs_wake_lock:file r_file_perms;

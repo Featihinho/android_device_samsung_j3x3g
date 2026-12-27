@@ -1,6 +1,6 @@
 # Configure Wi-Fi and SoftAP control socket transitions in /data/misc/wifi
 type_transition netd wifi_data_file:dir wpa_socket "sockets";
-type_transition netd wifi_data_file:dir wpa_socket "hostapd";
+# [A10-unk-hostapd] disabled
 type_transition netd wifi_data_file:sock_file system_wpa_socket;
 type_transition netd wpa_socket:sock_file system_wpa_socket;
 

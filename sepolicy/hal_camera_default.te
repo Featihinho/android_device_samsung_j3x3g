@@ -1,0 +1,25 @@
+# REQO crDroid 6: SPRD SC8830 Camera HAL1 (camera.sc8830.so) inside HIDL camera.provider@2.4
+allow hal_camera_default camera_device:chr_file rw_file_perms;
+allow hal_camera_default sensors_device:chr_file rw_file_perms;
+allow hal_camera_default graphics_device:dir search;
+allow hal_camera_default graphics_device:chr_file rw_file_perms;
+allow hal_camera_default video_device:chr_file rw_file_perms;
+allow hal_camera_default gpu_device:chr_file rw_file_perms;
+allow hal_camera_default ion_device:chr_file rw_file_perms;
+
+# Rear flash LED control (/sys/class/camera/flash/rear_flash)
+allow hal_camera_default sysfs_camera:dir search;
+allow hal_camera_default sysfs_camera:file rw_file_perms;
+
+# SPRD sensor calibration & tuning file (/data/misc/media/sensor.file & /data/local/media)
+allow hal_camera_default media_data_file:dir { search write add_name remove_name create getattr open read };
+allow hal_camera_default media_data_file:file { create getattr open read write unlink setattr };
+
+# Real-time camera thread priority
+allow hal_camera_default self:capability sys_nice;
+
+# libynoise.so TEXTREL support (permitted via TARGET_NEEDS_PLATFORM_TEXT_RELOCATIONS)
+
+# Silence harmless SPRD factory TCP socket & kernel 3.10.65 debugfs trace denials
+dontaudit hal_camera_default self:tcp_socket create;
+dontaudit hal_camera_default debugfs:file { getattr open write read };

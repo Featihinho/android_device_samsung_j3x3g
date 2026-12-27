@@ -1,7 +1,9 @@
 # Allow SPRD 3G WCDMA phoneserver and ext_*.sh helper scripts
-allow rild self:capability dac_override;
+# [A10-neverallow] disabled
 allow rild toolbox_exec:file { getattr open read execute execute_no_trans };
 
-# Silence harmless storage & factory sellout probes from stock rild
+# Silence harmless storage, factory sellout, and root DAC probes from stock rild
 dontaudit rild storage_file:dir search;
 dontaudit rild imei_efs_file:file write;
+dontaudit rild self:capability { dac_override dac_read_search sys_resource };
+dontaudit radio gpuservice:binder call;

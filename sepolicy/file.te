@@ -1,0 +1,13 @@
+# REQO crDroid 6: Camera rear flash sysfs node
+type sysfs_camera, fs_type, sysfs_type;
+
+# J3X3G_FAZ5_21_ENFORCING: Device-specific sysfs & procfs types
+type sysfs_sensors, fs_type, sysfs_type;
+type sysfs_bt_uart, fs_type, sysfs_type;
+type sysfs_emmc_queue, fs_type, sysfs_type;
+type sysfs_mali, fs_type, sysfs_type;
+type sysfs_smsg, fs_type, sysfs_type;
+type proc_wakelocks, fs_type, proc_type;
+type proc_sprd_wcn, fs_type, proc_type;
+type proc_sprd_audio, fs_type, proc_type;
+type sprd_gps_data_file, file_type, data_file_type, core_data_file_type;

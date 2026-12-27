@@ -10,8 +10,10 @@ allow ext_data toolbox_exec:file rx_file_perms;
 allow ext_data system_file:file rx_file_perms;
 
 # Network interface & iptables/ip6tables operations
-allow ext_data self:capability { net_admin net_raw dac_override };
-allow ext_data self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+allow ext_data self:capability { net_admin net_raw };
+# J3X3G_FAZ5_38: Allow ip/ip6tables netlink route config without ioctl (A10 neverallow safe)
+allow ext_data self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read nlmsg_write };
+allow ext_data self:socket create_socket_perms_no_ioctl;
 allow ext_data self:udp_socket create_socket_perms;
 allow ext_data self:rawip_socket create_socket_perms;
 allow ext_data self:unix_dgram_socket create_socket_perms;
@@ -21,8 +23,11 @@ allow ext_data proc_net:file rw_file_perms;
 allow ext_data proc:file r_file_perms;
 allow ext_data kernel:system module_request;
 
-# Property handshakes with phoneserver/rild (sys.ifconfig.*, sys.data.*, ril.gsps.*)
+# Property handshakes with phoneserver/rild (sys.ifconfig.*, sys.data.*, ril.gsps.*, net.rmnet*.*)
 set_prop(ext_data, system_prop)
 set_prop(ext_data, radio_prop)
+get_prop(ext_data, net_radio_prop)
 allow ext_data sysfs:dir r_dir_perms;
 allow ext_data sysfs:file r_file_perms;
+allow ext_data sysfs_net:dir r_dir_perms;
+allow ext_data sysfs_net:file rw_file_perms;

@@ -1,0 +1,159 @@
+# J3X3G_FAZ5_21_ENFORCING: HAL, system_server, and appdomain enforcing rules
+
+# PowerHAL: interactive boost & SPRD cpuhotplug cpu_num_min_limit
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+
+# Light HAL: gen-panel-backlight
+allow hal_light_default sysfs_leds:dir r_dir_perms;
+allow hal_light_default sysfs_leds:file rw_file_perms;
+
+# Sensors HAL: BMA254 accelerometer & CM36672P proximity flush/poll_delay/enable
+allow hal_sensors_default sysfs_sensors:dir r_dir_perms;
+allow hal_sensors_default sysfs_sensors:file rw_file_perms;
+
+# Camera HAL: HIDL ashmem allocator (from technical_debt.cil for monolithic sepolicy v28)
+hal_client_domain(hal_camera_default, hal_allocator)
+
+# system_server: /proc/wakelocks & SPRD daemon sockets
+allow system_server proc_wakelocks:file r_file_perms;
+allow system_server wcnd:unix_stream_socket connectto;
+allow system_server sprd_gpsd:unix_stream_socket connectto;
+allow system_server sprd_modem:unix_stream_socket connectto;
+
+# Connectivity & Telephony IPC to SPRD daemons
+allow bluetooth wcnd:unix_stream_socket connectto;
+allow hal_bluetooth_default wcnd:unix_stream_socket connectto;
+allow hal_wifi_default wcnd:unix_stream_socket connectto;
+allow hal_wifi_supplicant_default wcnd:unix_stream_socket connectto;
+allow rild sprd_modem:unix_stream_socket connectto;
+allow radio sprd_modem:unix_stream_socket connectto;
+allow audioserver sprd_modem:unix_stream_socket connectto;
+
+# App domains: Linux 3.10 memfd:/jit-cache open & Mali/Gralloc DMA-BUF fd use
+allow appdomain appdomain_tmpfs:file open;
+allow appdomain hal_graphics_allocator_default:fd use;
+
+# Replicate AOSP technical_debt.cil HAL client grants for monolithic sepolicy v28
+# (snap_app & gallery_app receive the same grants in device/lineage/sepolicy/common/private/)
+hal_client_domain(platform_app, hal_configstore)
+hal_client_domain(platform_app, hal_allocator)
+
+hal_client_domain(system_app, hal_configstore)
+hal_client_domain(system_app, hal_allocator)
+
+hal_client_domain(priv_app, hal_configstore)
+hal_client_domain(priv_app, hal_allocator)
+
+hal_client_domain(untrusted_app, hal_configstore)
+hal_client_domain(untrusted_app, hal_allocator)
+
+hal_client_domain(untrusted_app_27, hal_configstore)
+hal_client_domain(untrusted_app_27, hal_allocator)
+
+hal_client_domain(untrusted_app_25, hal_configstore)
+hal_client_domain(untrusted_app_25, hal_allocator)
+
+allow { appdomain -isolated_app } hal_graphics_mapper_hwservice:hwservice_manager find;
+get_prop({ appdomain -isolated_app }, hwservicemanager_prop)
+binder_call({ appdomain -isolated_app }, hwservicemanager)
+
+# Camera/media apps <-> mediaswcodec IPC & dmabuf sharing
+binder_call({ appdomain -isolated_app }, mediaswcodec)
+binder_call(mediaswcodec, { appdomain -isolated_app })
+allow { appdomain -isolated_app } mediaswcodec:fd use;
+allow mediaswcodec { appdomain -isolated_app }:fd use;
+
+# J3X3G_FAZ5_22_ENFORCING: Remaining t=0 early-boot HAL, RIL & system rules
+# Wi-Fi HAL (sc2331 sprdwl.ko load, wcnd_cli transition, /efs/wifi/.mac.info, fwpath)
+allow hal_wifi_default self:capability sys_module;
+domain_auto_trans(hal_wifi_default, wcnd_exec, wcnd)
+allow wcnd self:unix_stream_socket connectto;
+allow wcnd hal_wifi_default:fd use;
+allow wcnd hal_wifi_default:fifo_file rw_file_perms;
+allow hal_wifi_default efs_file:dir search;
+allow hal_wifi_default wifi_efs_file:dir search;
+allow hal_wifi_default wifi_efs_file:file r_file_perms;
+allow hal_wifi_default wifi_data_file:dir search;
+allow hal_wifi_default wifi_data_file:file rw_file_perms;
+allow hal_wifi_default self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read };
+set_prop(hal_wifi_default, vendor_default_prop)
+
+# Wi-Fi supplicant (/dev/rfkill)
+allow hal_wifi_supplicant_default rfkill_device:chr_file r_file_perms;
+
+# Bluetooth HAL (/dev/ttyS0, 70000000.uart/uart_conf, /efs/bluetooth/bt_addr, /productinfo)
+allow hal_bluetooth_default serial_device:chr_file rw_file_perms;
+allow hal_bluetooth_default sysfs_bt_uart:file rw_file_perms;
+allow hal_bluetooth_default efs_file:dir search;
+allow hal_bluetooth_default bluetooth_efs_file:dir r_dir_perms;
+allow hal_bluetooth_default bluetooth_efs_file:file r_file_perms;
+allow hal_bluetooth_default prod_file:dir r_dir_perms;
+allow hal_bluetooth_default prod_file:file rw_file_perms;
+
+# Graphics composer <-> allocator & ION & fb0
+binder_call(hal_graphics_composer_default, hal_graphics_allocator_default)
+allow hal_graphics_composer_default ion_device:chr_file rw_file_perms;
+hal_client_domain(hal_graphics_composer_default, hal_configstore)
+hal_client_domain(hal_graphics_composer_default, hal_graphics_allocator)
+vndbinder_use(hal_graphics_composer_default)
+allow hal_graphics_allocator_default graphics_device:dir search;
+allow hal_graphics_allocator_default graphics_device:chr_file rw_file_perms;
+
+# Camera HAL vndbinder
+vndbinder_use(hal_camera_default)
+
+# Audio HAL (SPRD VBC/VoIP spipe_w4/w6, modem socket, media dir, media_prop, /proc/pin_switch)
+allow hal_audio_default spipe_device:chr_file rw_file_perms;
+allow hal_audio_default media_data_file:dir { search write add_name };
+allow hal_audio_default media_data_file:file create_file_perms;
+allow hal_audio_default media_data_file:fifo_file create_file_perms;
+allow hal_audio_default sprd_modem:unix_stream_socket connectto;
+# J3X3G_FAZ5_42: Allow audio HAL native @Multiclient AT bridge (AT+SSAM/AT+VGR/AT+CMUT) to connect to rild
+allow hal_audio_default rild:unix_stream_socket connectto;
+allow hal_audio_default proc_sprd_audio:dir r_dir_perms;
+allow hal_audio_default proc_sprd_audio:file rw_file_perms;
+allow hal_audio_default property_socket:sock_file write;
+allow hal_audio_default init:unix_stream_socket connectto;
+get_prop(hal_audio_default, media_prop)
+set_prop(hal_audio_default, media_prop)
+allow hal_audio_default system_suspend_hwservice:hwservice_manager find;
+binder_call(hal_audio_default, system_suspend_server)
+allow mediacodec media_data_file:dir search;
+
+# Sensors HAL (/efs & /efs/FactoryApp/prox_cal calibration lookup)
+allow hal_sensors_default efs_file:dir search;
+allow hal_sensors_default app_efs_file:dir search;
+allow hal_sensors_default app_efs_file:file r_file_perms;
+
+# ueventd & zygote minor enforcing rules
+allow ueventd self:capability sys_nice;
+allow zygote proc_cmdline:file r_file_perms;
+
+# logd misc_logd_file dir search
+allow logd misc_logd_file:dir search;
+
+# RIL helper script shell exec (ext_data.sh)
+allow rild shell_exec:file rx_file_perms;
+
+# servicemanager <-> mediaswcodec
+allow servicemanager mediaswcodec:dir search;
+allow servicemanager mediaswcodec:file r_file_perms;
+allow servicemanager mediaswcodec:process getattr;
+binder_call(mediaswcodec, servicemanager)
+
+# system_app (Settings RAM/ZRAM info & logpersist prop) & system_server wifi_log_prop
+allow system_app sysfs_zram:dir search;
+allow system_app sysfs_zram:file r_file_perms;
+allow system_app proc_pagetypeinfo:file r_file_perms;
+get_prop(system_app, logpersistd_logging_prop)
+set_prop(system_server, wifi_log_prop)
+
+# TARGET_LD_SHIM_LIBS linker lookup stats /system/bin/gpsd across domains
+allow domain sprd_gpsd_exec:file { getattr open read };
+
+# J3X3G_FAZ5_33: Silence benign kernel otpreload dac_override probe
+dontaudit kernel self:capability dac_override;
+
+# J3X3G_FAZ5_34: Allow system_server /dev/rtc0 clock updates (labeled refnotify_device) and init plat_seapp_contexts read
+allow system_server refnotify_device:chr_file rw_file_perms;
+allow init seapp_contexts_file:file r_file_perms;

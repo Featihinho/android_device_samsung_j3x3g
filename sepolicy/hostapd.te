@@ -1,2 +1,2 @@
-# Allow hostapd to reply to netd SoftapController control sockets
-allow hostapd netd:unix_dgram_socket { read write sendto };
+# J3X3G_FAZ5_42: Allow hostapd HAL to read /dev/rfkill in Enforcing mode
+allow hal_wifi_hostapd_default rfkill_device:chr_file r_file_perms;

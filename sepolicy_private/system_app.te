@@ -1,0 +1,5 @@
+# J3X3G_FAZ5_30: Silence benign Settings AsyncTask probes against storaged/wificond
+dontaudit system_app { storaged wificond }:binder call;
+
+# J3X3G_FAZ5_33: Silence benign Developer Options Running Services probes against apex/suspend_control
+dontaudit system_app { apex_service system_suspend_control_service }:service_manager find;

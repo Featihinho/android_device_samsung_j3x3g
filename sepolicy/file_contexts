@@ -1,3 +1,59 @@
 # SPRD 3G helper scripts
 /system/bin/ext_data.sh     u:object_r:ext_data_exec:s0
 /system/bin/ext_kill.sh     u:object_r:ext_kill_exec:s0
+
+# REQO crDroid 6: HIDL Camera Provider & Flash sysfs
+/vendor/bin/hw/android\.hardware\.camera\.provider@2\.4-service    u:object_r:hal_camera_default_exec:s0
+/sys/class/camera/flash/rear_flash                                  u:object_r:sysfs_camera:s0
+/sys/devices/virtual/camera/flash/rear_flash                        u:object_r:sysfs_camera:s0
+
+# [A10-fix-e2fsdroid-root-labels]
+/at_distributor\.rc    u:object_r:rootfs:s0
+/autotest\.rc    u:object_r:rootfs:s0
+/autotst\.ko    u:object_r:rootfs:s0
+/batterysrv\.rc    u:object_r:rootfs:s0
+/bcsdaemon\.rc    u:object_r:rootfs:s0
+/chown_service\.rc    u:object_r:rootfs:s0
+/cmd_services\.rc    u:object_r:rootfs:s0
+/cp_diskserver\.rc    u:object_r:rootfs:s0
+/download\.rc    u:object_r:rootfs:s0
+/drdaemon\.rc    u:object_r:rootfs:s0
+/engpc\.rc    u:object_r:rootfs:s0
+/file_contexts\.bin    u:object_r:rootfs:s0
+/gpsd\.rc    u:object_r:rootfs:s0
+/hostapd\.rc    u:object_r:rootfs:s0
+/inputfreq\.rc    u:object_r:rootfs:s0
+/macloader\.rc    u:object_r:rootfs:s0
+/mfgloader\.rc    u:object_r:rootfs:s0
+/mmc_test\.ko    u:object_r:rootfs:s0
+/modem_control\.rc    u:object_r:rootfs:s0
+/modemd\.rc    u:object_r:rootfs:s0
+/p2p_supplicant\.rc    u:object_r:rootfs:s0
+/prepare_param\.rc    u:object_r:rootfs:s0
+/refnotify\.rc    u:object_r:rootfs:s0
+/rild\.rc    u:object_r:rootfs:s0
+/set_mac\.rc    u:object_r:rootfs:s0
+/slog\.rc    u:object_r:rootfs:s0
+/slogmodem\.rc    u:object_r:rootfs:s0
+/smd_symlink\.rc    u:object_r:rootfs:s0
+/smddaemon\.rc    u:object_r:rootfs:s0
+/sprdwl\.ko    u:object_r:rootfs:s0
+/umount_service\.rc    u:object_r:rootfs:s0
+/wcnd\.rc    u:object_r:rootfs:s0
+/wlandutservice\.rc    u:object_r:rootfs:s0
+/zram\.rc    u:object_r:rootfs:s0
+
+# J3X3G_SCRIPTLESS_SEPOLICY: Mali SP-HAL, gralloc, kernel modules
+# (/system/lib/egl/libGLES_mali.so is a symlink inheriting system_lib_file; target /vendor/lib/egl/libGLES_mali.so already gets same_process_hal_file from plat_file_contexts)
+/(vendor|system/vendor)/lib/hw/gralloc\.sc8830\.so    u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib/libshim_mali\.so          u:object_r:same_process_hal_file:s0
+/lib/modules(/.*)?                                     u:object_r:rootfs:s0
+
+# J3X3G_FAZ5_21_ENFORCING: cgroup /dev/stune and SPRD daemon exec contexts
+/dev/stune(/.*)?                                       u:object_r:cgroup:s0
+/system/bin/wcnd_cli                                   u:object_r:wcnd_exec:s0
+/system/bin/modemd                                     u:object_r:sprd_modem_exec:s0
+/system/bin/phoneserver                                u:object_r:sprd_modem_exec:s0
+/system/bin/gpsd                                       u:object_r:sprd_gpsd_exec:s0
+/data/system/gps(/.*)?                                 u:object_r:sprd_gps_data_file:s0
+/data/\.wifiver\.info                                  u:object_r:wifi_data_file:s0
