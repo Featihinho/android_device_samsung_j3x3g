@@ -1,0 +1,13 @@
+cc_binary_host {
+    name: "dtbToolSprd",
+    srcs: ["dtbtool.c"],
+    cflags: [
+        "-O2",
+        "-Wall",
+        "-Wno-error",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-sign-compare",
+        "-Wno-missing-field-initializers",
+    ],
+}
