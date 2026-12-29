@@ -3,7 +3,7 @@
   <img src="https://orangefox.download/favicon.svg" alt="OrangeFox" width="192" />
   </p>
   <h1>OrangeFox Recovery 12.1</h1>
-  <p><strong>Device Tree for Samsung Galaxy J3 (2016) — SM-J320H (<code>j3x3g</code>)</strong></p>
+  <p><strong>Samsung Galaxy J3 (2016) — SM-J320H (<code>j3x3g</code>)</strong></p>
 
 <p>
   <img src="https://img.shields.io/badge/Kernel-Linux_3.10.65-FF6F00?style=for-the-badge&logo=linux&logoColor=white" alt="Linux 3.10.65" />
