@@ -21,6 +21,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware=sc8830 \
     ro.board.platform=sc8830 \
     ro.product.board=SC8830 \
+    ro.orangefox.device_model=SM-J320H \
     sys.usb.configfs=0 \
     sys.usb.ffs.aio_compat=1 \
     ro.adb.nonblocking_ffs=0 \

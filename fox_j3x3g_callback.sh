@@ -99,7 +99,9 @@ done
 rm -f "$FOX_RAMDISK/system/etc/init/servicemanager.rc" \
       "$FOX_RAMDISK/system/etc/init/android.hardware.health@2.0-service.rc" \
       "$FOX_RAMDISK/system/etc/init/android.hardware.health@2.1-service.rc"
-rm -rf "$FOX_RAMDISK/system/etc/terminfo" "$FOX_RAMDISK/etc/terminfo" "$FOX_RAMDISK/system/usr/share/vim"
+rm -rf "$FOX_RAMDISK/system/etc/terminfo" "$FOX_RAMDISK/etc/terminfo" "$FOX_RAMDISK/system/usr/share/vim" \
+       "$FOX_RAMDISK/FFiles/OF_avb10" "$FOX_RAMDISK/FFiles/OF_avb20" "$FOX_RAMDISK/FFiles/OF_verity_crypt" \
+       "$FOX_RAMDISK/FFiles/OF_Dynamic" "$FOX_RAMDISK/FFiles/Tools/system_sar_mount"
 
 # 3b. Garbage-collect strictly unreferenced orphan .so libraries via ELF DT_NEEDED graph
 python3 - "$FOX_RAMDISK" << 'PYEOF'
