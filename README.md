@@ -2,7 +2,7 @@
   <p align="center">
   <img src="https://orangefox.download/favicon.svg" alt="OrangeFox" width="192" />
   </p>
-  <h1>OrangeFox Recovery 12.1</h1>
+  <h1>OrangeFox Recovery 12.1 (R12.0)</h1>
   <p><strong>Samsung Galaxy J3 (2016) — SM-J320H (<code>j3x3g</code>)</strong></p>
 
 <p>
