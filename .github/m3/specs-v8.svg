@@ -18,10 +18,10 @@
   </g>
   <g transform="translate(0, 124)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#1E352F" />
-    <g stroke="#8AE0C4" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
       <rect x="32.5" y="19.5" width="11" height="11" rx="2" />
-      <rect x="35.8" y="22.8" width="4.4" height="4.4" rx="0.8" fill="#8AE0C4" stroke="none" />
+      <rect x="35.8" y="22.8" width="4.4" height="4.4" rx="0.8" fill="#2EC7CE" stroke="none" />
       <line x1="35.5" y1="17" x2="35.5" y2="19.5" /><line x1="40.5" y1="17" x2="40.5" y2="19.5" />
       <line x1="35.5" y1="30.5" x2="35.5" y2="33" /><line x1="40.5" y1="30.5" x2="40.5" y2="33" />
       <line x1="30" y1="22.5" x2="32.5" y2="22.5" /><line x1="30" y1="27.5" x2="32.5" y2="27.5" />
@@ -32,8 +32,8 @@
   </g>
   <g transform="translate(0, 177)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#232E3B" />
-    <g stroke="#9CC8F0" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <path d="M31.5 29.5 L35.5 25.5 L38.5 28 L44.5 21" />
       <path d="M41.5 21 H44.5 V24" />
     </g>
@@ -52,8 +52,8 @@
   </g>
   <g transform="translate(0, 283)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#1E352F" />
-    <g stroke="#8AE0C4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <rect x="30.5" y="20.5" width="15" height="9" rx="1.6" />
       <line x1="33.5" y1="29.5" x2="33.5" y2="32" /><line x1="36.5" y1="29.5" x2="36.5" y2="32" />
       <line x1="39.5" y1="29.5" x2="39.5" y2="32" /><line x1="42.5" y1="29.5" x2="42.5" y2="32" />
@@ -63,8 +63,8 @@
   </g>
   <g transform="translate(0, 336)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#232E3B" />
-    <g stroke="#9CC8F0" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="38" cy="20" rx="6.5" ry="2.4" />
       <path d="M31.5 20 V29.5 C31.5 30.8 34.4 32 38 32 C41.6 32 44.5 30.8 44.5 29.5 V20" />
       <path d="M31.5 24.8 C31.5 26.1 34.4 27.2 38 27.2 C41.6 27.2 44.5 26.1 44.5 24.8" />
@@ -87,19 +87,19 @@
   </g>
   <g transform="translate(0, 442)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#1E352F" />
-    <g stroke="#8AE0C4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <rect x="30.5" y="21" width="13.2" height="8" rx="1.6" />
       <line x1="45.8" y1="23.2" x2="45.8" y2="26.8" />
-      <rect x="32.8" y="23.2" width="6.5" height="3.6" rx="0.6" fill="#8AE0C4" stroke="none" />
+      <rect x="32.8" y="23.2" width="6.5" height="3.6" rx="0.6" fill="#2EC7CE" stroke="none" />
     </g>
     <text x="66" y="29.5" fill="#A9A1B4" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="13.5" font-weight="500">Battery</text>
     <text x="658" y="29.5" fill="#ECE6F0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="13.5" font-weight="500" text-anchor="end">Removable Li-Ion 2600 mAh</text>
   </g>
   <g transform="translate(0, 495)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#232E3B" />
-    <g stroke="#9CC8F0" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <rect x="31" y="21" width="14" height="8" rx="1.5" />
       <line x1="34.5" y1="21" x2="34.5" y2="24.2" />
       <line x1="38" y1="21" x2="38" y2="25.5" />
@@ -120,8 +120,8 @@
   </g>
   <g transform="translate(0, 601)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 45 A 5 5 0 0 1 675 50 H 5 A 5 5 0 0 1 0 45 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#1E352F" />
-    <g stroke="#8AE0C4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <rect x="30.5" y="20.5" width="15" height="10" rx="2" />
       <circle cx="38" cy="25.5" r="2.7" />
       <path d="M35 20.5 L36.2 18.8 H39.8 L41 20.5" />
@@ -131,8 +131,8 @@
   </g>
   <g transform="translate(0, 654)">
     <path d="M 5 0 H 675 A 5 5 0 0 1 680 5 V 28 A 22 22 0 0 1 658 50 H 22 A 22 22 0 0 1 0 28 V 5 A 5 5 0 0 1 5 0 Z" fill="#1D1B20" />
-    <circle cx="38" cy="25" r="14.5" fill="#232E3B" />
-    <g stroke="#9CC8F0" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="25" r="14.5" fill="#163638" />
+    <g stroke="#2EC7CE" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="38" cy="25" r="6" />
       <circle cx="38" cy="25" r="2.3" />
     </g>
