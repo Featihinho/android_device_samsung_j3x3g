@@ -1,1 +1,1 @@
-<div align="center"><img src="./.github/m3/hero.svg" width="100%" align="top" alt="Galaxy J3 (2016)" /><img src="./.github/m3/specs.svg" width="100%" align="top" alt="Device Specifications" /><a href="https://github.com/Featihinho/lineage-14.1-j3x3g"><img src="./.github/m3/row-rom.svg" width="100%" align="top" alt="LineageOS 14.1 Build Guide &amp; Releases" /></a></div>
+<div align="center"><img src="./.github/m3/hero.svg" width="100%" align="top" alt="Galaxy J3 (2016)" /><img src="./.github/m3/specs.svg" width="100%" align="top" alt="Device Specifications" /></div>
