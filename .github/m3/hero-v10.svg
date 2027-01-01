@@ -5,11 +5,11 @@
   <text x="32" y="60" fill="#ECE6F0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="32" font-weight="700" letter-spacing="-0.5">Galaxy J3 (2016)</text>
   <text x="32" y="88" fill="#A9A1B4" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="14.8" font-weight="400">Device Tree</text>
 
-  <rect x="32" y="108" width="99" height="26" rx="13" fill="#1F3320" />
-  <text x="81.5" y="125" fill="#6FD473" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">crDroid 6.27</text>
+  <rect x="32" y="108" width="99" height="26" rx="13" fill="#1F341D" />
+  <text x="81.5" y="125" fill="#72DC67" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">crDroid 6.27</text>
 
-  <rect x="137" y="108" width="84" height="26" rx="13" fill="#1A3533" />
-  <text x="179" y="125" fill="#78DEC8" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Android 10</text>
+  <rect x="137" y="108" width="84" height="26" rx="13" fill="#1C362E" />
+  <text x="179" y="125" fill="#7FE3BE" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Android 10</text>
 
   <rect x="227" y="108" width="64" height="26" rx="13" fill="#3F263C" />
   <text x="259" y="125" fill="#F2B8E0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">j3x3g</text>
