@@ -8,8 +8,8 @@
   <rect x="32" y="108" width="120" height="26" rx="13" fill="#442918" />
   <text x="92" y="125" fill="#FF8C3B" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">OrangeFox R12.0</text>
 
-  <rect x="158" y="108" width="77" height="26" rx="13" fill="#3F3017" />
-  <text x="196.5" y="125" fill="#FFD078" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Recovery</text>
+  <rect x="158" y="108" width="77" height="26" rx="13" fill="#19343A" />
+  <text x="196.5" y="125" fill="#6CD9E8" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Recovery</text>
 
   <rect x="241" y="108" width="64" height="26" rx="13" fill="#3F263C" />
   <text x="273" y="125" fill="#F2B8E0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">j3x3g</text>
