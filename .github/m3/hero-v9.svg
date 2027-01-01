@@ -11,8 +11,8 @@
   <rect x="146" y="108" width="100" height="26" rx="13" fill="#1C362E" />
   <text x="196" y="125" fill="#7FE3BE" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Android 7.1.2</text>
 
-  <rect x="252" y="108" width="87" height="26" rx="13" fill="#3F263C" />
-  <text x="295.5" y="125" fill="#F2B8E0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">SM-J320H</text>
+  <rect x="252" y="108" width="64" height="26" rx="13" fill="#3F263C" />
+  <text x="284" y="125" fill="#F2B8E0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">j3x3g</text>
 
   <circle cx="552" cy="114" r="11" fill="#1E3033" />
   <circle cx="530" cy="92" r="5.5" fill="#8AE0C4" opacity="0.85" />
