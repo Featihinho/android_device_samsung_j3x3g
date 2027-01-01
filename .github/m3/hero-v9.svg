@@ -11,8 +11,8 @@
   <rect x="158" y="108" width="77" height="26" rx="13" fill="#3F3017" />
   <text x="196.5" y="125" fill="#FFD078" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">Recovery</text>
 
-  <rect x="241" y="108" width="87" height="26" rx="13" fill="#3F263C" />
-  <text x="284.5" y="125" fill="#F2B8E0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">SM-J320H</text>
+  <rect x="241" y="108" width="64" height="26" rx="13" fill="#3F263C" />
+  <text x="273" y="125" fill="#F2B8E0" font-family="'GoogleSansM3', 'Google Sans', 'Product Sans', sans-serif" font-size="12" font-weight="500" text-anchor="middle">j3x3g</text>
 
   <circle cx="552" cy="114" r="11" fill="#332219" />
   <circle cx="530" cy="92" r="5.5" fill="#FFD09B" opacity="0.85" />
