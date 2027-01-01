@@ -1,0 +1,1 @@
+<div align="center"><img src="./.github/m3/hero.svg" width="100%" align="top" alt="Galaxy J3 (2016)" /><img src="./.github/m3/specs.svg" width="100%" align="top" alt="Device Specifications" /><a href="https://github.com/Featihinho/crDroid-6.27-j3x3g"><img src="./.github/m3/row-rom.svg" width="100%" align="top" alt="crDroid 6.27 Build Guide &amp; Releases" /></a></div>
