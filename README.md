@@ -1,1 +1,1 @@
-<div align="center"><img src="./.github/m3/hero-v10.svg" width="100%" align="top" alt="Galaxy J3 (2016)" /><img src="./.github/m3/specs-v8.svg" width="100%" align="top" alt="Device Specifications" /></div>
+<div align="center"><img src="./.github/m3/hero-v10.svg" width="100%" align="top" alt="Galaxy J3 (2016)" /><img src="./.github/m3/specs-v11.svg" width="100%" align="top" alt="Device Specifications" /></div>
